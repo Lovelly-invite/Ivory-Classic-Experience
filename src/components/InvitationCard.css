@@ -1,0 +1,227 @@
+.card-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+}
+
+.invitation-card {
+  width: 100%;
+  max-width: 1000px;
+  background-color: var(--primary-color);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 0 8px rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  display: flex;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* Bi-fold line in the middle */
+.invitation-card::after {
+  content: '';
+  position: absolute;
+  top: 5%;
+  bottom: 5%;
+  left: 50%;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, rgba(195, 161, 101, 0.3), transparent);
+  transform: translateX(-50%);
+}
+
+.card-border {
+  position: absolute;
+  top: 15px;
+  bottom: 15px;
+  left: 15px;
+  right: 15px;
+  border: 1px solid rgba(195, 161, 101, 0.4);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Corner accents */
+.corner {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background-color: var(--accent-gold);
+  border-radius: 50%;
+}
+.corner-tl { top: -3px; left: -3px; }
+.corner-tr { top: -3px; right: -3px; }
+.corner-bl { bottom: -3px; left: -3px; }
+.corner-br { bottom: -3px; right: -3px; }
+
+/* Additional decoration */
+.card-border::before, .card-border::after {
+  content: '';
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border: 2px solid var(--accent-gold);
+}
+.card-border::before {
+  top: -10px;
+  left: -10px;
+  border-right: none;
+  border-bottom: none;
+}
+.card-border::after {
+  bottom: -10px;
+  right: -10px;
+  border-left: none;
+  border-top: none;
+}
+
+.card-panel {
+  flex: 1;
+  padding: 60px 50px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  z-index: 3;
+}
+
+/* Left Panel */
+.subtitle {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+}
+
+.couple-names {
+  font-size: 4rem;
+  line-height: 1.1;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+}
+
+.ampersand {
+  font-size: 3rem;
+  color: var(--accent-gold);
+  margin: 10px 0;
+  font-style: italic;
+}
+
+.quote {
+  margin-top: 50px;
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  max-width: 85%;
+}
+
+/* Right Panel */
+.right-panel {
+  padding-left: 60px;
+}
+
+.details-section {
+  margin-bottom: 30px;
+}
+
+.details-label {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--accent-gold);
+  margin-bottom: 8px;
+}
+
+.details-value {
+  font-size: 1.1rem;
+  color: var(--text-primary);
+  margin-bottom: 5px;
+}
+
+.details-sub {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.rsvp-button-wrapper {
+  margin-top: 40px;
+}
+
+.rsvp-btn {
+  width: 100%;
+  max-width: 300px;
+  padding: 15px;
+  background-color: var(--text-primary);
+  color: #fff;
+  border: none;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.rsvp-btn:hover {
+  background-color: #2a241f;
+}
+
+.footer-text {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 0.65rem;
+  letter-spacing: 2px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.footer-text::before,
+.footer-text::after {
+  content: '';
+  height: 1px;
+  width: 40px;
+  background-color: rgba(195, 161, 101, 0.4);
+  margin: 0 15px;
+}
+
+/* Responsive */
+@media (max-width: 800px) {
+  .invitation-card {
+    flex-direction: column;
+  }
+  
+  .invitation-card::after {
+    top: 50%;
+    left: 5%;
+    right: 5%;
+    width: 90%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(195, 161, 101, 0.3), transparent);
+    transform: translateY(-50%);
+  }
+
+  .card-panel {
+    padding: 40px 30px;
+    text-align: center;
+  }
+
+  .right-panel {
+    padding-left: 30px;
+  }
+
+  .quote {
+    margin: 40px auto 0;
+  }
+
+  .couple-names {
+    font-size: 3rem;
+  }
+
+  .rsvp-btn {
+    max-width: 100%;
+  }
+}
